@@ -68,7 +68,7 @@ Update your exercise definition and instructions,
 
 Since DC motors and robots are never perfectly identical, a calibration is necessary. Start by performing the [calibration procedure](https://docs.duckietown.com/ente/duckietown-manual/20-operations/04-calibrations/duckiebot-motor-odometry-calibration.html) so that when you command your robot to go straight, it actually goes straight.
 
-On the ROS 2 stack the wheel `trim` and `gain` are read at start-up from `/data/config/calibrations/kinematics/<ROBOT_NAME>.yaml` on the robot (the procedure above uses ROS 1 tools), so edit `trim` in that file and restart the core stack (`dts stack down -H ROBOT_NAME ros2-core/default`, then `dts stack up -H ROBOT_NAME ros2-core/default`).
+On the ROS 2 stack the wheel `trim` and `gain` are read at start-up from `/data/config/calibrations/kinematics/<ROBOT_NAME>.yaml` on the robot (the procedure above uses ROS 1 tools), so edit `trim` in that file and restart the car interface (`dts stack down -H ROBOT_NAME ros2/duckiebot`, then `dts stack up -H ROBOT_NAME ros2/duckiebot`).
 
 
 ## 4. Work on the exercise
@@ -155,11 +155,10 @@ If you get very lost from the road and you want to come back, you can do so with
 ### Bring up the ROS 2 stack on the robot
 
 This learning experience runs on ROS 2 (Jazzy). Once the (virtual or real) robot shows as `Ready` in
-`dts fleet discover`, start the ROS 2 stack on it (two commands, run from any directory):
+`dts fleet discover`, start the ROS 2 stack on it (one command, run from any directory):
 
 ```
 dts stack up -H [ROBOT_NAME] ros2/duckiebot
-dts stack up -H [ROBOT_NAME] ros2-core/default
 ```
 
 Virtual robots still autoboot the ROS 1 stack, so the ROS 2 stack is started explicitly for now. Real
