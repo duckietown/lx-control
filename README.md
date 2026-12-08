@@ -61,7 +61,7 @@ Update your exercise definition and instructions,
 
 **Note**: if your virtual robot hangs indefinitely when you try to update it, you can try to restart it with:
 
-    dts duckiebot virtual restart [VBOT]
+    dts duckiebot virtual restart ROBOT_NAME
 
 
 ## 3. Calibrate your Duckiebot
@@ -115,15 +115,15 @@ It can be useful to test your code in a simulated environment before trying it o
 To test your code in the Duckiematrix you will need a virtual robot. You can create one with the command:
 
 ```
-dts duckiebot virtual create --type duckiebot --configuration DB21J [VBOT]
+dts duckiebot virtual create --type duckiebot --configuration DB21J ROBOT_NAME
 ```
 
-where `[VBOT]` is the hostname. It can be anything you like, with [some constraints](https://docs.duckietown.com/ente/duckietown-manual/10-setup/03-duckiebot/flashing-sd-card-duckiebot-initialization-complete.html). Make sure to remember your robot (host)name for later.
+where `ROBOT_NAME` is the hostname. It can be anything you like, with [some constraints](https://docs.duckietown.com/ente/duckietown-manual/10-setup/03-duckiebot/flashing-sd-card-duckiebot-initialization-complete.html). Make sure to remember your robot (host)name for later.
 
 Then you can start your virtual robot with the command:
 
 ```
-dts duckiebot virtual start [VBOT]
+dts duckiebot virtual start ROBOT_NAME
 ```
 
 You should see it with a status `Booting` and finally `Ready` if you look at `dts fleet discover`: 
@@ -131,7 +131,7 @@ You should see it with a status `Booting` and finally `Ready` if you look at `dt
 ```
      | Hardware |   Type    | Model |  Status  | Hostname 
 ---  | -------- | --------- | ----- | -------- | ---------
-[VBOT] |  virtual | duckiebot | DB21J |  Ready   | [VBOT].local
+ROBOT_NAME |  virtual | duckiebot | DB21J |  Ready   | ROBOT_NAME.local
 ```
 
 Now that your virtual robot is ready, you can start the Duckiematrix. From this exercise directory do:
