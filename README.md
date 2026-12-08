@@ -57,7 +57,7 @@ Update your exercise definition and instructions,
 
 - 💻 Update your laptop/desktop: `dts desktop update`
 
-- 🚙 Update your Duckiebot: `dts duckiebot update ROBOTNAME` (where `ROBOTNAME` is the name of your Duckiebot - real or virtual.)
+- 🚙 Update your Duckiebot: `dts duckiebot update ROBOT_NAME` (where `ROBOT_NAME` is the name of your Duckiebot - real or virtual.)
 
 **Note**: if your virtual robot hangs indefinitely when you try to update it, you can try to restart it with:
 
@@ -68,7 +68,7 @@ Update your exercise definition and instructions,
 
 Since DC motors and robots are never perfectly identical, a calibration is necessary. Start by performing the [calibration procedure](https://docs.duckietown.com/ente/duckietown-manual/20-operations/04-calibrations/duckiebot-motor-odometry-calibration.html) so that when you command your robot to go straight, it actually goes straight.
 
-On the ROS 2 stack the wheel `trim` and `gain` are read at start-up from `/data/config/calibrations/kinematics/<ROBOTNAME>.yaml` on the robot (the procedure above uses ROS 1 tools), so edit `trim` in that file and restart the core stack (`dts stack down -H ROBOTNAME ros2-core/default`, then `dts stack up -H ROBOTNAME ros2-core/default`).
+On the ROS 2 stack the wheel `trim` and `gain` are read at start-up from `/data/config/calibrations/kinematics/<ROBOT_NAME>.yaml` on the robot (the procedure above uses ROS 1 tools), so edit `trim` in that file and restart the core stack (`dts stack down -H ROBOT_NAME ros2-core/default`, then `dts stack up -H ROBOT_NAME ros2-core/default`).
 
 
 ## 4. Work on the exercise
